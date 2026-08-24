@@ -374,7 +374,7 @@ const CreativePDF: React.FC<CreativePDFProps> = ({ data }) => {
 
         <View fixed style={styles.footerContainer}>
           <View style={styles.footerDot}></View>
-          <Text style={styles.footerSenderName}>{data.senderName ? data.senderName.toUpperCase() : 'ETARCOS DEV'}</Text>
+          <Text style={styles.footerSenderName}>{data.senderName ? data.senderName.toUpperCase() : 'TACYNT'}</Text>
           <Text>{data.senderEmail || 'email@exemple.com'} • {data.senderPhone || '+000 000 000 000'}</Text>
         </View>
 

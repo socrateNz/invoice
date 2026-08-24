@@ -19,7 +19,7 @@ const caveat = Caveat({
 });
 
 export const metadata: Metadata = {
-  title: "ETARCOS BILL | ETARCOS DEV",
+  title: "Tacynt Invoice | Tacynt",
   description: "Créez, personnalisez et téléchargez vos factures au format PDF en quelques clics.",
 };
 

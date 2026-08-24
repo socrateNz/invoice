@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from 'react';
-import { Download, Navigation } from 'lucide-react';
+import { Download, Navigation, Building2 } from 'lucide-react';
 import { pdf } from '@react-pdf/renderer';
 import { toast } from 'sonner';
 import Link from 'next/link';
@@ -87,7 +87,9 @@ export default function EditorClient({ organization }: { organization: Organizat
             <Link href="/dashboard" className="p-2 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors" title="Retour au tableau de bord">
               <Navigation size={20} className="text-gray-600 -rotate-90" />
             </Link>
-            <img src="/logo.png" alt="Logo" className="w-10 h-10 object-contain" />
+            <div className="w-10 h-10 bg-[#1a2e5a] rounded-lg flex items-center justify-center shrink-0">
+              <Building2 className="text-white w-5 h-5" />
+            </div>
             <div>
               <h1 className="text-xl font-bold text-gray-800">Éditeur de Documents</h1>
               <p className="text-gray-500 text-xs">Créez, sauvegardez et téléchargez vos documents.</p>

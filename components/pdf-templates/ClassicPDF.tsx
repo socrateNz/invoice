@@ -359,7 +359,7 @@ const ClassicPDF: React.FC<ClassicPDFProps> = ({ data }) => {
         {/* Fixed Footer */}
         <View fixed style={styles.footerLine}>
           <Text>
-            <Text style={styles.footerSenderName}>{data.senderName ? data.senderName.toUpperCase() : 'ETARCOS DEV'} </Text>
+            <Text style={styles.footerSenderName}>{data.senderName ? data.senderName.toUpperCase() : 'TACYNT'} </Text>
             — {data.senderSlogan || 'Solutions Numériques & Développement Web'} | {data.senderEmail || 'email@exemple.com'}
           </Text>
         </View>

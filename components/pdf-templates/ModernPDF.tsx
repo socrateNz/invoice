@@ -331,7 +331,7 @@ const ModernPDF: React.FC<ModernPDFProps> = ({ data }) => {
         </View>
 
         <View fixed style={styles.footerLine}>
-          <Text style={styles.footerSenderName}>{data.senderName ? data.senderName.toUpperCase() : 'ETARCOS DEV'}</Text>
+          <Text style={styles.footerSenderName}>{data.senderName ? data.senderName.toUpperCase() : 'TACYNT'}</Text>
           <Text>{data.senderEmail || 'email@exemple.com'} | {data.senderPhone || '+000 000 000 000'}</Text>
         </View>
 

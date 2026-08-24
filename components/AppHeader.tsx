@@ -24,7 +24,7 @@ export function AppHeader({ organizationName, userName, isSuperAdmin }: AppHeade
                 <Building2 className="text-white w-6 h-6" />
               </div>
               <span className="font-bold text-xl text-gray-900">
-                {organizationName || "ETARCOS BILL"}
+                {organizationName || "Tacynt Invoice"}
               </span>
             </Link>
             {inAdmin && (

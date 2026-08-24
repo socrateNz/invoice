@@ -49,7 +49,7 @@ export default async function LandingPage() {
             <div className="w-9 h-9 bg-[#1a2e5a] rounded-lg flex items-center justify-center">
               <Building2 className="text-white w-5 h-5" />
             </div>
-            <span className="font-bold text-lg text-gray-900">ETARCOS BILL</span>
+            <span className="font-bold text-lg text-gray-900">Tacynt Invoice</span>
           </Link>
           <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
             <a href="#fonctionnalites" className="hover:text-gray-900 transition-colors">Fonctionnalités</a>
@@ -278,14 +278,14 @@ export default async function LandingPage() {
             <div className="w-8 h-8 bg-[#1a2e5a] rounded-lg flex items-center justify-center">
               <Building2 className="text-white w-4 h-4" />
             </div>
-            <span className="font-bold text-gray-900">ETARCOS BILL</span>
-            <span className="text-gray-400 text-sm">par ETARCOS DEV</span>
+            <span className="font-bold text-gray-900">Tacynt Invoice</span>
+            <span className="text-gray-400 text-sm">par Tacynt</span>
           </div>
           <div className="flex items-center gap-6 text-sm text-gray-500">
             <Link href="/login" className="hover:text-gray-900 transition-colors">Connexion</Link>
             <Link href="/register" className="hover:text-gray-900 transition-colors">Créer un compte</Link>
           </div>
-          <p className="text-sm text-gray-400">© {new Date().getFullYear()} ETARCOS DEV. Tous droits réservés.</p>
+          <p className="text-sm text-gray-400">© {new Date().getFullYear()} Tacynt. Tous droits réservés.</p>
         </div>
       </footer>
     </div>
