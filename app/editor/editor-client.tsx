@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from 'react';
-import { Download, Navigation, Building2 } from 'lucide-react';
+import { Download, Navigation, Building2, FilePlus } from 'lucide-react';
 import { pdf } from '@react-pdf/renderer';
 import { toast } from 'sonner';
 import Link from 'next/link';
@@ -11,17 +11,40 @@ import { DOCUMENT_TYPES } from '@/lib/document-types/registry';
 import { buildOrgDefaults } from '@/lib/document-defaults';
 import DocumentPreview from '@/components/DocumentPreview';
 
-export default function EditorClient({ organization }: { organization: Organization | null }) {
+export interface SavedDocument {
+  id: string;
+  type: string;
+  data: Record<string, unknown>;
+}
+
+export default function EditorClient({
+  organization,
+  initialDocument = null,
+}: {
+  organization: Organization | null;
+  initialDocument?: SavedDocument | null;
+}) {
   const orgDefaults = useMemo(() => buildOrgDefaults(organization), [organization]);
 
   const [documentsData, setDocumentsData] = useState<Record<string, any>>(() =>
-    Object.fromEntries(DOCUMENT_TYPES.map((t) => [t.id, t.createInitialData(orgDefaults)]))
+    Object.fromEntries(DOCUMENT_TYPES.map((t) => {
+      const defaults = t.createInitialData(orgDefaults);
+      // Saved data wins; defaults fill any field added since the document was saved.
+      return [t.id, initialDocument?.type === t.id ? { ...defaults, ...initialDocument.data } : defaults];
+    }))
   );
+  // documentTypeId -> id of the saved document being edited in that tab (absent = not saved yet).
+  const [savedIds, setSavedIds] = useState<Record<string, string>>(() =>
+    initialDocument ? { [initialDocument.type]: initialDocument.id } : {}
+  );
+  // Bumped to remount the active form when its data is reset ("Nouveau").
+  const [formKey, setFormKey] = useState(0);
+  const [isSaving, setIsSaving] = useState(false);
   // Ephemeral, per-session digital signatures (documentTypeId -> slot key -> PNG data URL).
   // Kept separate from documentsData on purpose: never merged into the payload sent to
   // /api/documents, so signatures are never persisted (for now — see SignatureField).
   const [signatures, setSignatures] = useState<Record<string, Record<string, string>>>({});
-  const [activeTab, setActiveTab] = useState<string>(DOCUMENT_TYPES[0].id);
+  const [activeTab, setActiveTab] = useState<string>(initialDocument?.type ?? DOCUMENT_TYPES[0].id);
   const [isGenerating, setIsGenerating] = useState(false);
 
   const activeType = DOCUMENT_TYPES.find((t) => t.id === activeTab) || DOCUMENT_TYPES[0];
@@ -61,21 +84,61 @@ export default function EditorClient({ organization }: { organization: Organizat
     }
   };
 
+  /** Keeps ?id= in the address bar in sync with the active tab, so a reload reopens the same document. */
+  const syncUrl = (id: string | undefined) => {
+    window.history.replaceState(null, '', id ? `/editor?id=${id}` : '/editor');
+  };
+
+  const handleTabChange = (typeId: string) => {
+    setActiveTab(typeId);
+    syncUrl(savedIds[typeId]);
+  };
+
   const handleSave = async () => {
+    if (isSaving) return;
+    setIsSaving(true);
+    const typeId = activeType.id;
+    const existingId = savedIds[typeId];
     try {
       const numero = activeType.getNumero(activeData);
-      const res = await fetch("/api/documents", {
-        method: "POST",
+      const res = await fetch(existingId ? `/api/documents/${existingId}` : "/api/documents", {
+        method: existingId ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: activeType.id, numero, data: activeData }),
+        body: JSON.stringify({ type: typeId, numero, data: activeData }),
       });
-      if (res.ok) toast.success("Document sauvegardé avec succès !");
-      else toast.error("Erreur lors de la sauvegarde.");
+      if (!res.ok) {
+        toast.error("Erreur lors de la sauvegarde.");
+        return;
+      }
+      if (!existingId) {
+        const { document } = await res.json();
+        setSavedIds((prev) => ({ ...prev, [typeId]: document.id }));
+        syncUrl(document.id);
+      }
+      toast.success(existingId ? "Document mis à jour !" : "Document sauvegardé avec succès !");
     } catch (e) {
       console.error(e);
       toast.error("Erreur réseau lors de la sauvegarde.");
+    } finally {
+      setIsSaving(false);
     }
   };
+
+  /** Starts a fresh document of the active type; the next save creates a new record. */
+  const handleNew = () => {
+    const typeId = activeType.id;
+    setDocumentsData((prev) => ({ ...prev, [typeId]: activeType.createInitialData(orgDefaults) }));
+    setSignatures((prev) => ({ ...prev, [typeId]: {} }));
+    setSavedIds((prev) => {
+      const next = { ...prev };
+      delete next[typeId];
+      return next;
+    });
+    setFormKey((k) => k + 1);
+    syncUrl(undefined);
+  };
+
+  const isSaved = Boolean(savedIds[activeType.id]);
 
   return (
     <main className="min-h-screen bg-gray-100 p-4 md:p-6">
@@ -96,11 +159,22 @@ export default function EditorClient({ organization }: { organization: Organizat
             </div>
           </div>
           <div className="flex items-center gap-3">
+            {isSaved && (
+              <button
+                onClick={handleNew}
+                className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-gray-700 hover:bg-gray-50 rounded-lg transition-all shadow-sm font-medium text-sm"
+                title="Commencer un nouveau document de ce type"
+              >
+                <FilePlus size={16} />
+                Nouveau
+              </button>
+            )}
             <button
               onClick={handleSave}
-              className="flex items-center gap-2 px-4 py-2 bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-lg transition-all shadow-sm font-medium text-sm"
+              disabled={isSaving}
+              className="flex items-center gap-2 px-4 py-2 bg-gray-100 text-gray-700 hover:bg-gray-200 disabled:opacity-50 rounded-lg transition-all shadow-sm font-medium text-sm"
             >
-              Sauvegarder
+              {isSaving ? 'Sauvegarde...' : isSaved ? 'Mettre à jour' : 'Sauvegarder'}
             </button>
             <button
               onClick={handleDownload}
@@ -122,7 +196,7 @@ export default function EditorClient({ organization }: { organization: Organizat
               return (
                 <button
                   key={type.id}
-                  onClick={() => setActiveTab(type.id)}
+                  onClick={() => handleTabChange(type.id)}
                   className={`flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium transition-all duration-200 ${isActive ? `${type.activeColor} text-white shadow-sm` : 'text-gray-600 hover:text-gray-800 hover:bg-gray-100'}`}
                 >
                   <Icon size={14} />
@@ -138,6 +212,7 @@ export default function EditorClient({ organization }: { organization: Organizat
         <div className="flex flex-col xl:flex-row gap-6">
           <div className="w-full xl:w-5/12 overflow-y-auto max-h-[calc(100vh-200px)] custom-scrollbar pr-2">
             <ActiveForm
+              key={`${activeType.id}-${formKey}`}
               initialData={activeData}
               onDataChange={updateActiveData}
               signatures={activeSignatures}
