@@ -21,12 +21,14 @@ export interface DevisData {
   institutionLocation: string;
   institutionDepartment: string;
   institutionAcronym: string;
+  institutionNiu?: string;
   footerText: string;
 
   // Client
   clientNom: string;
   clientAdresse: string;
   clientContact: string;
+  clientNiu?: string;
 
   // Contenu
   objet: string;

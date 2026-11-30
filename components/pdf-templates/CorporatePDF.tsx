@@ -270,11 +270,13 @@ const CorporatePDF: React.FC<CorporatePDFProps> = ({ data }) => {
             <Text style={styles.addressName}>{data.senderName}</Text>
             <Text style={styles.addressText}>{data.senderEmail || 'email@exemple.com'}</Text>
             <Text style={styles.addressText}>{data.senderPhone || '+000 000 000 000'}</Text>
+            {data.senderNiu ? <Text style={styles.addressText}>NIU : {data.senderNiu}</Text> : null}
           </View>
           <View style={styles.addressColRight}>
             <Text style={styles.addressTitle}>Destinataire</Text>
             <Text style={styles.addressName}>{data.recipientName || 'Client Name'}</Text>
             <Text style={styles.addressText}>{data.recipientAddress || 'Client Address'}</Text>
+            {data.recipientNiu ? <Text style={styles.addressText}>NIU : {data.recipientNiu}</Text> : null}
           </View>
         </View>
 

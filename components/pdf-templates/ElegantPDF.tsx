@@ -269,6 +269,8 @@ const ElegantPDF: React.FC<ElegantPDFProps> = ({ data }) => {
           <View style={styles.contactRow}>
             {data.senderEmail && <Text>{data.senderEmail}</Text>}
             {data.senderEmail && data.senderPhone && <Text style={styles.contactDot}>•</Text>}
+            {data.senderNiu ? <Text style={styles.contactDot}>•</Text> : null}
+            {data.senderNiu ? <Text>NIU : {data.senderNiu}</Text> : null}
             {data.senderPhone && <Text>{data.senderPhone}</Text>}
           </View>
         </View>
@@ -294,6 +296,7 @@ const ElegantPDF: React.FC<ElegantPDFProps> = ({ data }) => {
             <Text style={styles.clientTitle}>Facturé à</Text>
             <Text style={styles.clientName}>{data.recipientName || 'Nom du Client'}</Text>
             <Text style={styles.clientAddress}>{data.recipientAddress || 'Adresse du client'}</Text>
+            {data.recipientNiu ? <Text style={styles.clientAddress}>NIU : {data.recipientNiu}</Text> : null}
           </View>
         </View>
 

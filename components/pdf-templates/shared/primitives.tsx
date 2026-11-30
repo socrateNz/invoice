@@ -19,6 +19,8 @@ export interface InstitutionInfo {
   location?: string;
   acronym?: string;
   department?: string;
+  /** Numéro d'Identifiant Unique (fiscal) */
+  niu?: string;
 }
 
 export function DocumentHeader({ theme, institution, meta }: {
@@ -34,6 +36,7 @@ export function DocumentHeader({ theme, institution, meta }: {
         <Text style={s.instSub}>{institution.subtitle || 'JEAN PAUL II DE BAFANG'}</Text>
         <Text style={s.instLoc}>{institution.acronym || 'UIJPII'} — {institution.location || 'Bafang, Cameroun'}</Text>
         <Text style={s.instDept}>{institution.department || 'Cellule Informatique'}</Text>
+        {institution.niu ? <Text style={s.instLoc}>NIU : {institution.niu}</Text> : null}
       </View>
       <View style={s.metaRight}>
         {meta.map((m) => (

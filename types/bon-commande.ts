@@ -21,12 +21,14 @@ export interface BonCommandeData {
   institutionLocation: string;
   institutionDepartment: string;
   institutionAcronym: string;
+  institutionNiu?: string;
   footerText: string;
 
   // Fournisseur
   fournisseurNom: string;
   fournisseurAdresse: string;
   fournisseurContact: string;
+  fournisseurNiu?: string;
 
   // Articles
   items: BonCommandeItem[];

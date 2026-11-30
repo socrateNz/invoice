@@ -256,6 +256,7 @@ const EcoPDF: React.FC<EcoPDFProps> = ({ data }) => {
             <Text style={styles.companySlogan}>{data.senderSlogan || 'Slogan écologique'}</Text>
             <Text style={styles.contactText}>{data.senderEmail || 'hello@eco.com'}</Text>
             <Text style={styles.contactText}>{data.senderPhone || '+000 000 000 000'}</Text>
+            {data.senderNiu ? <Text style={styles.contactText}>NIU : {data.senderNiu}</Text> : null}
           </View>
           <View style={styles.headerRight}>
             <Text style={styles.invoiceTitle}>Facture</Text>
@@ -276,6 +277,7 @@ const EcoPDF: React.FC<EcoPDFProps> = ({ data }) => {
           <Text style={styles.attentionTitle}>À l'attention de</Text>
           <Text style={styles.clientName}>{data.recipientName || 'Client Name'}</Text>
           <Text style={styles.clientAddress}>{data.recipientAddress || 'Client Address'}</Text>
+          {data.recipientNiu ? <Text style={styles.clientAddress}>NIU : {data.recipientNiu}</Text> : null}
         </View>
 
         <View style={styles.subjectBox}>

@@ -32,7 +32,7 @@ export default function BonLivraisonDocument({ data }: Props) {
         <PageShell theme={theme}>
           <DocumentHeader
             theme={theme}
-            institution={{ name: data.institutionName, subtitle: data.institutionSubtitle, location: data.institutionLocation, acronym: data.institutionAcronym, department: data.institutionDepartment }}
+            institution={{ name: data.institutionName, subtitle: data.institutionSubtitle, location: data.institutionLocation, acronym: data.institutionAcronym, department: data.institutionDepartment, niu: data.institutionNiu }}
             meta={[{ label: 'N° Bon de Livraison', value: data.numeroBL }, { label: 'Date de livraison', value: data.dateLivraison }]}
           />
           <Divider theme={theme} />
@@ -43,6 +43,7 @@ export default function BonLivraisonDocument({ data }: Props) {
               v(data.fournisseurNom),
               v(data.fournisseurAdresse),
               { label: 'Contact :', value: data.fournisseurContact },
+              ...(data.fournisseurNiu ? [{ label: 'NIU :', value: data.fournisseurNiu }] : []),
             ]} />
             <PartyBox theme={theme} title="Destinataire" lines={[
               data.institutionName || 'UNIVERSITE INTERNATIONALE',

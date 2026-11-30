@@ -11,9 +11,11 @@ export interface InvoiceData {
   senderSlogan: string;
   senderEmail: string;
   senderPhone: string;
+  senderNiu?: string;
   
   recipientName: string;
   recipientAddress: string;
+  recipientNiu?: string;
   
   invoiceNumber: string;
   invoiceDate: string;

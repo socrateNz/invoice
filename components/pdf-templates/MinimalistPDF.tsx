@@ -218,6 +218,7 @@ const MinimalistPDF: React.FC<MinimalistPDFProps> = ({ data }) => {
             <Text style={styles.companyName}>{data.senderName || 'NOM ENTREPRISE'}</Text>
             <Text style={styles.companySlogan}>{data.senderSlogan || 'Slogan de l\'entreprise'}</Text>
             <Text style={styles.contactText}>{data.senderEmail || 'email@exemple.com'} — {data.senderPhone || '+000 000 000 000'}</Text>
+            {data.senderNiu ? <Text style={styles.contactText}>NIU : {data.senderNiu}</Text> : null}
           </View>
           <View style={styles.headerRight}>
             <Text style={styles.invoiceTitle}>Facture</Text>
@@ -235,6 +236,7 @@ const MinimalistPDF: React.FC<MinimalistPDFProps> = ({ data }) => {
             <Text style={styles.clientBoxTitle}>Facturé à</Text>
             <Text style={styles.clientName}>{data.recipientName || 'Nom du Client'}</Text>
             <Text style={styles.clientAddress}>{data.recipientAddress || 'Adresse du client'}</Text>
+            {data.recipientNiu ? <Text style={styles.clientAddress}>NIU : {data.recipientNiu}</Text> : null}
           </View>
         </View>
 

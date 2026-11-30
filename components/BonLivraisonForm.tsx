@@ -55,6 +55,7 @@ export default function BonLivraisonForm({ onDataChange, initialData, signatures
             <div><label className={L}>Localisation</label><input {...register("institutionLocation")} className={I} placeholder="Bafang, Cameroun" /></div>
             <div><label className={L}>Service destinataire</label><input {...register("institutionDepartment")} className={I} placeholder="Cellule Informatique" /></div>
             <div><label className={L}>Acronyme Institution</label><input {...register("institutionAcronym")} className={I} placeholder="UIJPII" /></div>
+            <div><label className={L}>NIU</label><input {...register("institutionNiu")} className={I} placeholder="Numéro d'Identifiant Unique" /></div>
             <div className="col-span-2"><label className={L}>Texte du pied de page</label><input {...register("footerText")} className={I} /></div>
           </div>
           <div className="grid grid-cols-3 gap-3 pt-2 border-t border-gray-100">
@@ -73,6 +74,7 @@ export default function BonLivraisonForm({ onDataChange, initialData, signatures
           <div><label className={L}>Adresse</label><input {...register("fournisseurAdresse")} className={I} placeholder="Adresse complète" /></div>
           <div className="grid grid-cols-2 gap-3">
             <div><label className={L}>Contact</label><input {...register("fournisseurContact")} className={I} placeholder="Tél / Email" /></div>
+          <div><label className={L}>NIU du fournisseur</label><input {...register("fournisseurNiu")} className={I} placeholder="Numéro d'Identifiant Unique" /></div>
             <div><label className={L}>Transporteur</label><input {...register("transporteur")} className={I} placeholder="Nom du transporteur" /></div>
           </div>
         </div>

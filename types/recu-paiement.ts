@@ -14,6 +14,7 @@ export interface RecuPaiementData {
   institutionLocation: string;
   institutionDepartment: string;
   institutionAcronym: string;
+  institutionNiu?: string;
   footerText: string;
 
   // Paiement

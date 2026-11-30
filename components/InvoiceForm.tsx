@@ -97,6 +97,10 @@ export default function InvoiceForm({ onDataChange, initialData }: InvoiceFormPr
               <label className="block text-sm font-medium text-gray-700 mb-1">Téléphone</label>
               <Input {...register("senderPhone")} className="w-full p-2 border rounded focus:ring-2 focus:ring-blue-500 outline-none" />
             </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">NIU</label>
+              <Input {...register("senderNiu")} className="w-full p-2 border rounded focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Numéro d'Identifiant Unique" />
+            </div>
           </div>
         </section>
 
@@ -130,6 +134,10 @@ export default function InvoiceForm({ onDataChange, initialData }: InvoiceFormPr
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Adresse / Infos</label>
               <Input {...register("recipientAddress")} className="w-full p-2 border rounded focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Ex: Bafang, Région de l'Ouest — Cameroun" />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">NIU du client</label>
+              <Input {...register("recipientNiu")} className="w-full p-2 border rounded focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Numéro d'Identifiant Unique" />
             </div>
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">Objet</label>

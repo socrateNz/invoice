@@ -22,12 +22,14 @@ export interface BonLivraisonData {
   institutionLocation: string;
   institutionDepartment: string;
   institutionAcronym: string;
+  institutionNiu?: string;
   footerText: string;
 
   // Fournisseur
   fournisseurNom: string;
   fournisseurAdresse: string;
   fournisseurContact: string;
+  fournisseurNiu?: string;
 
   // Livraison
   items: BonLivraisonItem[];

@@ -146,7 +146,7 @@ export default function OrganizationSettingsPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="block text-sm font-medium text-gray-700">N° Fiscal / NIF</label>
+              <label className="block text-sm font-medium text-gray-700">NIU (Numéro d'Identifiant Unique)</label>
               <input type="text" name="taxId" value={formData.taxId} onChange={handleChange} className="w-full px-4 py-2 border rounded-lg" />
             </div>
           </div>

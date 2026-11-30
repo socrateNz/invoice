@@ -43,6 +43,7 @@ export default function RecuPaiementForm({ onDataChange, initialData, signatures
             <div><label className={L}>Localisation</label><input {...register("institutionLocation")} className={I} placeholder="Bafang, Cameroun" /></div>
             <div><label className={L}>Département</label><input {...register("institutionDepartment")} className={I} placeholder="Cellule Informatique" /></div>
             <div><label className={L}>Acronyme Institution</label><input {...register("institutionAcronym")} className={I} placeholder="UIJPII" /></div>
+            <div><label className={L}>NIU</label><input {...register("institutionNiu")} className={I} placeholder="Numéro d'Identifiant Unique" /></div>
             <div className="col-span-2"><label className={L}>Texte du pied de page</label><input {...register("footerText")} className={I} placeholder="UIJPII — Cellule Informatique | Science et conscience pour un monde meilleur — UIJPII" /></div>
           </div>
           <div className="grid grid-cols-3 gap-3 pt-2 border-t border-gray-100">

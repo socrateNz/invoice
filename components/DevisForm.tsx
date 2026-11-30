@@ -55,6 +55,7 @@ export default function DevisForm({ onDataChange, initialData, signatures = {}, 
             <div><label className={L}>Localisation</label><input {...register("institutionLocation")} className={I} placeholder="Bafang, Cameroun" /></div>
             <div><label className={L}>Département</label><input {...register("institutionDepartment")} className={I} placeholder="Cellule Informatique" /></div>
             <div><label className={L}>Acronyme Institution</label><input {...register("institutionAcronym")} className={I} placeholder="UIJPII" /></div>
+            <div><label className={L}>NIU</label><input {...register("institutionNiu")} className={I} placeholder="Numéro d'Identifiant Unique" /></div>
             <div className="col-span-2"><label className={L}>Texte du pied de page</label><input {...register("footerText")} className={I} /></div>
           </div>
           <div className="grid grid-cols-3 gap-3 pt-2 border-t border-gray-100">
@@ -72,6 +73,7 @@ export default function DevisForm({ onDataChange, initialData, signatures = {}, 
           <div><label className={L}>Nom / Raison sociale</label><input {...register("clientNom")} className={I} placeholder="Nom du client" /></div>
           <div><label className={L}>Adresse</label><input {...register("clientAdresse")} className={I} placeholder="Adresse complète" /></div>
           <div><label className={L}>Contact</label><input {...register("clientContact")} className={I} placeholder="Tél / Email" /></div>
+          <div><label className={L}>NIU du client</label><input {...register("clientNiu")} className={I} placeholder="Numéro d'Identifiant Unique" /></div>
           <div><label className={L}>Objet du devis</label><input {...register("objet")} className={I} placeholder="Ex: Prestation de développement web" /></div>
           <SignatureField label="Client (bon pour accord)" value={signatures.client} onChange={(v) => onSignatureChange("client", v)} />
         </div>

@@ -34,7 +34,7 @@ export default function DevisDocument({ data }: Props) {
         <PageShell theme={theme}>
           <DocumentHeader
             theme={theme}
-            institution={{ name: data.institutionName, subtitle: data.institutionSubtitle, location: data.institutionLocation, acronym: data.institutionAcronym, department: data.institutionDepartment }}
+            institution={{ name: data.institutionName, subtitle: data.institutionSubtitle, location: data.institutionLocation, acronym: data.institutionAcronym, department: data.institutionDepartment, niu: data.institutionNiu }}
             meta={[
               { label: 'N° Devis', value: data.numeroDevis },
               { label: 'Date', value: data.dateDevis },
@@ -54,6 +54,7 @@ export default function DevisDocument({ data }: Props) {
               v(data.clientNom),
               v(data.clientAdresse),
               { label: 'Contact :', value: data.clientContact },
+              ...(data.clientNiu ? [{ label: 'NIU :', value: data.clientNiu }] : []),
             ]} />
           </PartyRow>
 

@@ -209,6 +209,7 @@ const RetroPDF: React.FC<RetroPDFProps> = ({ data }) => {
           <View style={styles.contactRow}>
             <Text style={styles.contactText}>[ EMAIL: {data.senderEmail || 'hello@retro.com'} ]</Text>
             <Text style={styles.contactText}>[ TEL: {data.senderPhone || '+000 000 000 000'} ]</Text>
+            {data.senderNiu ? <Text style={styles.contactText}>[ NIU: {data.senderNiu} ]</Text> : null}
           </View>
         </View>
 
@@ -217,6 +218,7 @@ const RetroPDF: React.FC<RetroPDFProps> = ({ data }) => {
             <Text style={styles.sectionTitle}>FACTURE A:</Text>
             <Text style={styles.clientName}>{data.recipientName || 'Client Name'}</Text>
             <Text style={styles.clientAddress}>{data.recipientAddress || 'Client Address'}</Text>
+            {data.recipientNiu ? <Text style={styles.clientAddress}>[ NIU: {data.recipientNiu} ]</Text> : null}
           </View>
           <View style={styles.invoiceInfo}>
             <Text style={styles.sectionTitle}>DETAILS FACTURE:</Text>

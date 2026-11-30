@@ -247,6 +247,7 @@ const ModernPDF: React.FC<ModernPDFProps> = ({ data }) => {
             <Text style={styles.companySlogan}>{data.senderSlogan || 'Slogan de l\'entreprise'}</Text>
             <Text style={styles.contactText}>{data.senderEmail || 'email@exemple.com'}</Text>
             <Text style={styles.contactText}>{data.senderPhone || '+000 000 000 000'}</Text>
+            {data.senderNiu ? <Text style={styles.contactText}>NIU : {data.senderNiu}</Text> : null}
           </View>
           <View style={styles.headerRight}>
             <Text style={styles.invoiceTitle}>Facture</Text>
@@ -270,6 +271,7 @@ const ModernPDF: React.FC<ModernPDFProps> = ({ data }) => {
             <Text style={styles.sectionTitle}>Facturé à</Text>
             <Text style={styles.clientName}>{data.recipientName || 'Nom du Client'}</Text>
             <Text style={styles.clientAddress}>{data.recipientAddress || 'Adresse du client'}</Text>
+            {data.recipientNiu ? <Text style={styles.clientAddress}>NIU : {data.recipientNiu}</Text> : null}
           </View>
           <View style={styles.clientBoxRight}>
             <Text style={styles.sectionTitle}>Objet</Text>

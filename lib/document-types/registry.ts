@@ -100,8 +100,10 @@ export const DOCUMENT_TYPES: DocumentTypeConfig<any>[] = [
       senderSlogan: "Solutions Numériques & Développement Web",
       senderEmail: org.email,
       senderPhone: org.phone,
+      senderNiu: org.taxId,
       recipientName: "Recepteur de la facture",
       recipientAddress: "Ville, Région — Pays",
+      recipientNiu: "",
       invoiceNumber: `${new Date().getFullYear()}-${String(Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000)).padStart(3, '0')}`,
       invoiceDate: `${org.institutionLocation || "Ville"}, le xx/xx/xxxx`,
       invoiceValidity: "30 jours",
@@ -127,10 +129,11 @@ export const DOCUMENT_TYPES: DocumentTypeConfig<any>[] = [
     getNumero: (data) => data.numeroDevis,
     createInitialData: (org) => ({
       ...inst(org),
+      institutionNiu: org.taxId,
       numeroDevis: `DV-${new Date().getFullYear()}-${uid()}`,
       dateDevis: todayStr(),
       dateValidite: "",
-      clientNom: "", clientAdresse: "", clientContact: "",
+      clientNom: "", clientAdresse: "", clientContact: "", clientNiu: "",
       objet: "",
       items: [
         { id: "1", designation: "", quantite: 1, prixUnitaire: 0 },
@@ -155,9 +158,10 @@ export const DOCUMENT_TYPES: DocumentTypeConfig<any>[] = [
     getNumero: (data) => data.numeroBon,
     createInitialData: (org) => ({
       ...inst(org),
+      institutionNiu: org.taxId,
       numeroBon: `BC-${new Date().getFullYear()}-${uid()}`,
       dateCommande: todayStr(),
-      fournisseurNom: "", fournisseurAdresse: "", fournisseurContact: "",
+      fournisseurNom: "", fournisseurAdresse: "", fournisseurContact: "", fournisseurNiu: "",
       items: [
         { id: "1", designation: "", unite: "pcs", quantite: 1, prixUnitaire: 0 },
         { id: "2", designation: "", unite: "pcs", quantite: 1, prixUnitaire: 0 },
@@ -181,10 +185,11 @@ export const DOCUMENT_TYPES: DocumentTypeConfig<any>[] = [
     getNumero: (data) => data.numeroBL,
     createInitialData: (org) => ({
       ...inst(org),
+      institutionNiu: org.taxId,
       numeroBL: `BL-${new Date().getFullYear()}-${uid()}`,
       dateLivraison: todayStr(),
       numeroBonCommande: "",
-      fournisseurNom: "", fournisseurAdresse: "", fournisseurContact: "",
+      fournisseurNom: "", fournisseurAdresse: "", fournisseurContact: "", fournisseurNiu: "",
       items: [
         { id: "1", designation: "", unite: "pcs", quantiteCommandee: 1, quantiteLivree: 1 },
         { id: "2", designation: "", unite: "pcs", quantiteCommandee: 1, quantiteLivree: 1 },
@@ -306,6 +311,7 @@ export const DOCUMENT_TYPES: DocumentTypeConfig<any>[] = [
     getNumero: (data) => data.numeroRecu,
     createInitialData: (org) => ({
       ...inst(org),
+      institutionNiu: org.taxId,
       numeroRecu: `RCP-${new Date().getFullYear()}-${uid()}`, dateRecu: todayStr(), heure: nowTime(),
       recuDe: "", adressePayeur: "", sommeChiffres: 0,
       motif: "", reference: "",

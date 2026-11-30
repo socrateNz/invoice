@@ -288,6 +288,7 @@ const CreativePDF: React.FC<CreativePDFProps> = ({ data }) => {
             <View style={styles.contactRow}>
               {data.senderEmail && <Text style={styles.contactBadge}>{data.senderEmail}</Text>}
               {data.senderPhone && <Text style={styles.contactBadge}>{data.senderPhone}</Text>}
+              {data.senderNiu ? <Text style={styles.contactBadge}>NIU : {data.senderNiu}</Text> : null}
             </View>
           </View>
           <View style={styles.headerRight}>
@@ -314,6 +315,7 @@ const CreativePDF: React.FC<CreativePDFProps> = ({ data }) => {
             <Text style={styles.sectionTitle}>Destinataire</Text>
             <Text style={styles.clientName}>{data.recipientName || 'Nom du Client'}</Text>
             <Text style={styles.clientAddress}>{data.recipientAddress || 'Adresse du client'}</Text>
+            {data.recipientNiu ? <Text style={styles.clientAddress}>NIU : {data.recipientNiu}</Text> : null}
           </View>
           <View style={styles.clientBoxRight}>
             <Text style={styles.sectionTitle}>Objet de la facture</Text>

@@ -28,7 +28,7 @@ export default function RecuPaiementDocument({ data }: Props) {
         <PageShell theme={theme}>
           <DocumentHeader
             theme={theme}
-            institution={{ name: data.institutionName, subtitle: data.institutionSubtitle, location: data.institutionLocation, acronym: data.institutionAcronym, department: data.institutionDepartment }}
+            institution={{ name: data.institutionName, subtitle: data.institutionSubtitle, location: data.institutionLocation, acronym: data.institutionAcronym, department: data.institutionDepartment, niu: data.institutionNiu }}
             meta={[{ label: 'N° Reçu', value: data.numeroRecu }, { label: 'Date', value: data.dateRecu }, { label: 'Heure', value: data.heure }]}
           />
           <Divider theme={theme} />

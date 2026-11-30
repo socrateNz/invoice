@@ -286,6 +286,7 @@ const FuturisticPDF: React.FC<FuturisticPDFProps> = ({ data }) => {
             <Text style={styles.companySlogan}>&gt;_ {data.senderSlogan || 'System.out.println("Future")'}</Text>
             <Text style={styles.contactText}>EMAIL // {data.senderEmail || 'sys@cyber.com'}</Text>
             <Text style={styles.contactText}>COMM  // {data.senderPhone || '+000 000 000 000'}</Text>
+            {data.senderNiu ? <Text style={styles.contactText}>NIU   // {data.senderNiu}</Text> : null}
           </View>
           <View style={styles.headerRight}>
             <Text style={styles.invoiceTitle}>INVOICE_DATA</Text>
@@ -309,6 +310,7 @@ const FuturisticPDF: React.FC<FuturisticPDFProps> = ({ data }) => {
             <Text style={styles.clientTitle}>TARGET_ENTITY</Text>
             <Text style={styles.clientName}>{data.recipientName || 'Entity Name'}</Text>
             <Text style={styles.clientAddress}>{data.recipientAddress || 'Entity Address'}</Text>
+            {data.recipientNiu ? <Text style={styles.clientAddress}>NIU   // {data.recipientNiu}</Text> : null}
           </View>
           <View style={styles.subjectBox}>
             <Text style={styles.subjectTitle}>OPERATION_SCOPE</Text>

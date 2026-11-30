@@ -34,7 +34,7 @@ export default function BonCommandeDocument({ data }: Props) {
         <PageShell theme={theme}>
           <DocumentHeader
             theme={theme}
-            institution={{ name: data.institutionName, subtitle: data.institutionSubtitle, location: data.institutionLocation, acronym: data.institutionAcronym, department: data.institutionDepartment }}
+            institution={{ name: data.institutionName, subtitle: data.institutionSubtitle, location: data.institutionLocation, acronym: data.institutionAcronym, department: data.institutionDepartment, niu: data.institutionNiu }}
             meta={[{ label: 'N° Bon', value: data.numeroBon }, { label: 'Date', value: data.dateCommande }]}
           />
           <Divider theme={theme} />
@@ -51,6 +51,7 @@ export default function BonCommandeDocument({ data }: Props) {
               v(data.fournisseurNom),
               v(data.fournisseurAdresse),
               { label: 'Contact :', value: data.fournisseurContact },
+              ...(data.fournisseurNiu ? [{ label: 'NIU :', value: data.fournisseurNiu }] : []),
             ]} />
           </PartyRow>
 
