@@ -3,6 +3,7 @@ import { format } from "date-fns";
 import { fr } from "date-fns/locale";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
+import { ResetPasswordDialog } from "@/components/ResetPasswordDialog";
 
 export default async function AdminUsersPage() {
   const users = await getAllUsers();
@@ -22,6 +23,7 @@ export default async function AdminUsersPage() {
               <TableHead className="px-6 py-3 text-xs uppercase tracking-wider text-gray-500">Rôle Système</TableHead>
               <TableHead className="px-6 py-3 text-xs uppercase tracking-wider text-gray-500">Organisations</TableHead>
               <TableHead className="px-6 py-3 text-xs uppercase tracking-wider text-gray-500">Date de création</TableHead>
+              <TableHead className="px-6 py-3 text-xs uppercase tracking-wider text-gray-500 text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -39,6 +41,9 @@ export default async function AdminUsersPage() {
                 <TableCell className="px-6 py-4 text-sm text-gray-500">{user._count.memberships}</TableCell>
                 <TableCell className="px-6 py-4 text-sm text-gray-500">
                   {format(new Date(user.createdAt), "dd MMM yyyy", { locale: fr })}
+                </TableCell>
+                <TableCell className="px-6 py-4 text-right">
+                  <ResetPasswordDialog userId={user.id} userLabel={user.name || user.email} />
                 </TableCell>
               </TableRow>
             ))}

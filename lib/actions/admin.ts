@@ -2,6 +2,7 @@
 
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
+import bcrypt from "bcryptjs";
 
 // Check if user is superadmin
 async function checkSuperAdmin() {
@@ -63,6 +64,29 @@ export async function makeSuperAdmin(userId: string) {
     where: { id: userId },
     data: { systemRole: "SUPERADMIN" }
   });
+}
+
+export async function resetUserPassword(userId: string, newPassword: string) {
+  await checkSuperAdmin();
+
+  // Same normalisation as the login flow (lib/auth.ts trims the password)
+  const password = (newPassword ?? "").trim();
+  if (password.length < 8) {
+    return { ok: false as const, error: "Le mot de passe doit contenir au moins 8 caractères." };
+  }
+
+  const user = await prisma.user.findUnique({ where: { id: userId }, select: { id: true } });
+  if (!user) {
+    return { ok: false as const, error: "Utilisateur introuvable." };
+  }
+
+  const hashedPassword = await bcrypt.hash(password, 12);
+  await prisma.user.update({
+    where: { id: userId },
+    data: { password: hashedPassword },
+  });
+
+  return { ok: true as const };
 }
 
 export async function removeSuperAdmin(userId: string) {
