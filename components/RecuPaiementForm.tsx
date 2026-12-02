@@ -1,14 +1,14 @@
 "use client";
 import { RecuPaiementData } from "@/types/recu-paiement";
 import { Banknote, User, PenLine } from "lucide-react";
-import { SECTION_CARD as SC, SECTION_TITLE as ST, SECTION_BODY as SB, FIELD_LABEL as L } from "@/components/forms/shared/styles";
+import { SECTION_CARD as SC, SECTION_TITLE as ST, SECTION_BODY as SB, FIELD_LABEL as L, SECTION_HEADER, FIELD_INPUT, CHECKBOX } from "@/components/forms/shared/styles";
 import { useDocumentForm } from "@/components/forms/shared/useDocumentForm";
 import { TemplateSelector } from "@/components/forms/shared/TemplateSelector";
 import SignatureField from "@/components/SignatureField";
 
-const SH = "flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-[#166534] to-[#15803d] text-white";
-const I = "w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#166534] focus:border-transparent transition-all bg-white";
-const CB = "w-4 h-4 rounded border-gray-300 text-[#166534] focus:ring-[#166534] cursor-pointer";
+const SH = SECTION_HEADER;
+const I = FIELD_INPUT;
+const CB = CHECKBOX;
 
 interface Props {
   onDataChange: (d: RecuPaiementData) => void;
@@ -22,12 +22,8 @@ export default function RecuPaiementForm({ onDataChange, initialData, signatures
 
   return (
     <div className="space-y-1">
-      <div className="mb-5 px-1">
-        <h2 className="text-xl font-bold text-gray-800">Éditeur de Reçu de Paiement</h2>
-        <p className="text-xs text-gray-500 mt-1">Remplissez les champs pour générer le reçu PDF</p>
-      </div>
 
-      <TemplateSelector register={register} watch={watch} name="template" gradientFrom="#166534" gradientTo="#15803d" options={[
+      <TemplateSelector register={register} watch={watch} name="template" options={[
         { value: 'classique', label: 'Classique', desc: 'Standard' },
         { value: 'moderne', label: 'Moderne', desc: 'Bleu Corporate' },
         { value: 'prestige', label: 'Prestige', desc: 'Noir Carbone & Or' },
@@ -46,7 +42,7 @@ export default function RecuPaiementForm({ onDataChange, initialData, signatures
             <div><label className={L}>NIU</label><input {...register("institutionNiu")} className={I} placeholder="Numéro d'Identifiant Unique" /></div>
             <div className="col-span-2"><label className={L}>Texte du pied de page</label><input {...register("footerText")} className={I} placeholder="UIJPII — Cellule Informatique | Science et conscience pour un monde meilleur — UIJPII" /></div>
           </div>
-          <div className="grid grid-cols-3 gap-3 pt-2 border-t border-gray-100">
+          <div className="grid grid-cols-3 gap-3 pt-2 border-t border-border">
             <div><label className={L}>N° Reçu</label><input {...register("numeroRecu")} className={I} placeholder="RCP-2026-001" /></div>
             <div><label className={L}>Date</label><input type="date" {...register("dateRecu")} className={I} /></div>
             <div><label className={L}>Heure</label><input type="time" {...register("heure")} className={I} /></div>
@@ -56,7 +52,7 @@ export default function RecuPaiementForm({ onDataChange, initialData, signatures
 
       {/* Montant */}
       <div className={SC}>
-        <div className={SH}><Banknote size={16} /><span className={ST}>💰 Montant Reçu</span></div>
+        <div className={SH}><Banknote size={16} /><span className={ST}>Montant Reçu</span></div>
         <div className={SB}>
           <div>
             <label className={L}>Somme (FCFA)</label>
@@ -81,7 +77,7 @@ export default function RecuPaiementForm({ onDataChange, initialData, signatures
       <div className={SC}>
         <div className={SH}><Banknote size={16} /><span className={ST}>Mode de Paiement</span></div>
         <div className={SB}>
-          <div className="flex flex-wrap gap-4 p-3 bg-gray-50 rounded-lg border border-gray-200">
+          <div className="flex flex-wrap gap-4 p-3 bg-muted/40 rounded-lg border border-border">
             {[
               { f: "modePaiement.especes" as const, l: "Espèces" },
               { f: "modePaiement.mobileMoney" as const, l: "Mobile Money" },
@@ -91,7 +87,7 @@ export default function RecuPaiementForm({ onDataChange, initialData, signatures
             ].map(({ f, l }) => (
               <label key={f} className="flex items-center gap-2 cursor-pointer">
                 <input type="checkbox" {...register(f)} className={CB} />
-                <span className="text-sm text-gray-700">{l}</span>
+                <span className="text-sm text-foreground">{l}</span>
               </label>
             ))}
           </div>
@@ -100,8 +96,8 @@ export default function RecuPaiementForm({ onDataChange, initialData, signatures
             <div><label className={L}>N° Transaction / Référence</label><input {...register("numeroTransaction")} className={I} placeholder="—" /></div>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-xs text-gray-500">Précisez si autre :</span>
-            <input {...register("modePaiement.autreTexte")} className="flex-1 px-2 py-1 border border-gray-300 rounded text-sm focus:outline-none focus:ring-1 focus:ring-[#166534]" />
+            <span className="text-xs text-muted-foreground">Précisez si autre :</span>
+            <input {...register("modePaiement.autreTexte")} className="flex-1 px-2 py-1 h-8 border border-input rounded-md bg-card text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20" />
           </div>
         </div>
       </div>

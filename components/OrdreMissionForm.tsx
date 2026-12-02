@@ -1,14 +1,14 @@
 "use client";
 import { OrdreMissionData } from "@/types/ordre-mission";
 import { User, MapPin, Truck, Wallet, PenLine } from "lucide-react";
-import { SECTION_CARD as SC, SECTION_TITLE as ST, SECTION_BODY as SB, FIELD_LABEL as L } from "@/components/forms/shared/styles";
+import { SECTION_CARD as SC, SECTION_TITLE as ST, SECTION_BODY as SB, FIELD_LABEL as L, SECTION_HEADER, FIELD_INPUT, CHECKBOX } from "@/components/forms/shared/styles";
 import { useDocumentForm } from "@/components/forms/shared/useDocumentForm";
 import { TemplateSelector } from "@/components/forms/shared/TemplateSelector";
 import SignatureField from "@/components/SignatureField";
 
-const SH = "flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-[#1a2e5a] to-[#243d78] text-white";
-const I = "w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1a2e5a] focus:border-transparent transition-all bg-white";
-const CB = "w-4 h-4 rounded border-gray-300 text-[#1a2e5a] focus:ring-[#1a2e5a] cursor-pointer";
+const SH = SECTION_HEADER;
+const I = FIELD_INPUT;
+const CB = CHECKBOX;
 
 interface Props {
   onDataChange: (d: OrdreMissionData) => void;
@@ -22,12 +22,8 @@ export default function OrdreMissionForm({ onDataChange, initialData, signatures
 
   return (
     <div className="space-y-1">
-      <div className="mb-5 px-1">
-        <h2 className="text-xl font-bold text-gray-800">Éditeur d'Ordre de Mission</h2>
-        <p className="text-xs text-gray-500 mt-1">Remplissez les champs pour générer l'ordre de mission PDF</p>
-      </div>
 
-      <TemplateSelector register={register} watch={watch} name="template" gradientFrom="#1a2e5a" gradientTo="#243d78" options={[
+      <TemplateSelector register={register} watch={watch} name="template" options={[
         { value: 'classique', label: 'Classique', desc: 'Standard' },
         { value: 'moderne', label: 'Moderne', desc: 'Vert Forêt & Épuré' },
         { value: 'prestige', label: 'Prestige', desc: 'Bordeaux & Or Premium' },
@@ -45,7 +41,7 @@ export default function OrdreMissionForm({ onDataChange, initialData, signatures
             <div><label className={L}>Acronyme Institution</label><input {...register("institutionAcronym")} className={I} placeholder="UIJPII" /></div>
             <div className="col-span-2"><label className={L}>Texte du pied de page</label><input {...register("footerText")} className={I} placeholder="UIJPII — Cellule Informatique | Science et conscience pour un monde meilleur — UIJPII" /></div>
           </div>
-          <div className="grid grid-cols-2 gap-3 pt-2 border-t border-gray-100">
+          <div className="grid grid-cols-2 gap-3 pt-2 border-t border-border">
             <div><label className={L}>N° de l'Ordre</label><input {...register("numeroOrdre")} className={I} placeholder="OM-2026-001" /></div>
             <div><label className={L}>Date d'émission</label><input type="date" {...register("dateEmission")} className={I} /></div>
           </div>
@@ -84,7 +80,7 @@ export default function OrdreMissionForm({ onDataChange, initialData, signatures
       <div className={SC}>
         <div className={SH}><Truck size={16} /><span className={ST}>3. Moyen de Transport</span></div>
         <div className={SB}>
-          <div className="flex flex-wrap gap-4 p-3 bg-gray-50 rounded-lg border border-gray-200">
+          <div className="flex flex-wrap gap-4 p-3 bg-muted/40 rounded-lg border border-border">
             {[
               { f: "moyenTransport.vehiculeService" as const, l: "Véhicule de service" },
               { f: "moyenTransport.vehiculePersonnel" as const, l: "Véhicule personnel" },
@@ -94,7 +90,7 @@ export default function OrdreMissionForm({ onDataChange, initialData, signatures
             ].map(({ f, l }) => (
               <label key={f} className="flex items-center gap-2 cursor-pointer">
                 <input type="checkbox" {...register(f)} className={CB} />
-                <span className="text-sm text-gray-700">{l}</span>
+                <span className="text-sm text-foreground">{l}</span>
               </label>
             ))}
           </div>
@@ -128,11 +124,11 @@ export default function OrdreMissionForm({ onDataChange, initialData, signatures
           <div><label className={L}>Instructions / Observations</label><textarea {...register("observations")} rows={2} className={`${I} resize-none`} /></div>
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <h4 className="text-xs font-bold text-[#1a2e5a] uppercase border-b pb-1">L'Intéressé(e)</h4>
+              <h4 className="text-xs font-bold text-primary uppercase border-b pb-1">L'Intéressé(e)</h4>
               <SignatureField label="L'Intéressé(e)" value={signatures.interesse} onChange={(v) => onSignatureChange("interesse", v)} />
             </div>
             <div className="space-y-2">
-              <h4 className="text-xs font-bold text-[#1a2e5a] uppercase border-b pb-1">Autorisateur</h4>
+              <h4 className="text-xs font-bold text-primary uppercase border-b pb-1">Autorisateur</h4>
               <div><label className={L}>Autorisé par</label><input {...register("autorisePar")} className={I} /></div>
               <div><label className={L}>Titre de l'autorisateur</label><input {...register("titreAutorisateur")} className={I} placeholder="Directeur Général" /></div>
               <SignatureField label="Autorisateur" value={signatures.autorisateur} onChange={(v) => onSignatureChange("autorisateur", v)} />

@@ -14,7 +14,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import { SECTION_CARD as sectionClass, SECTION_TITLE as sectionTitleClass, SECTION_BODY as sectionBodyClass, FIELD_LABEL as labelClass } from "@/components/forms/shared/styles";
+import { SECTION_CARD as sectionClass, SECTION_TITLE as sectionTitleClass, SECTION_BODY as sectionBodyClass, FIELD_LABEL as labelClass, SECTION_HEADER, FIELD_INPUT, CHECKBOX, HEADER_ADD_BUTTON } from "@/components/forms/shared/styles";
 import { useDocumentForm } from "@/components/forms/shared/useDocumentForm";
 import { TemplateSelector } from "@/components/forms/shared/TemplateSelector";
 import SignatureField from "@/components/SignatureField";
@@ -26,9 +26,9 @@ interface BordereauFormProps {
   onSignatureChange?: (slot: string, dataUrl: string | null) => void;
 }
 
-const sectionHeaderClass = "flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-[#1a2e5a] to-[#243d78] text-white";
-const inputClass = "w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-[#1a2e5a] focus:border-transparent transition-all bg-white";
-const checkboxClass = "w-4 h-4 rounded border-gray-300 text-[#1a2e5a] focus:ring-[#1a2e5a] cursor-pointer";
+const sectionHeaderClass = SECTION_HEADER;
+const inputClass = FIELD_INPUT;
+const checkboxClass = CHECKBOX;
 
 export default function BordereauForm({ onDataChange, initialData, signatures = {}, onSignatureChange = () => {} }: BordereauFormProps) {
   const { register, control, watch } = useDocumentForm<BordereauData>(initialData, onDataChange);
@@ -40,12 +40,8 @@ export default function BordereauForm({ onDataChange, initialData, signatures = 
 
   return (
     <div className="space-y-1">
-      <div className="mb-5 px-1">
-        <h2 className="text-xl font-bold text-gray-800">Éditeur de Bordereau</h2>
-        <p className="text-xs text-gray-500 mt-1">Remplissez les champs ci-dessous pour générer le bordereau PDF</p>
-      </div>
 
-      <TemplateSelector register={register} watch={watch} name="template" gradientFrom="#1a2e5a" gradientTo="#243d78" options={[
+      <TemplateSelector register={register} watch={watch} name="template" options={[
         { value: 'classique', label: 'Classique', desc: 'Marine & Or — UIJPII' },
         { value: 'moderne', label: 'Moderne', desc: 'Épuré & Sarcelle' },
         { value: 'prestige', label: 'Prestige', desc: 'Sombre & Luxueux' },
@@ -162,7 +158,7 @@ export default function BordereauForm({ onDataChange, initialData, signatures = 
           {/* Nature du dossier */}
           <div>
             <label className={labelClass}>Nature du dossier</label>
-            <div className="flex flex-wrap gap-4 p-3 bg-gray-50 rounded-lg border border-gray-200">
+            <div className="flex flex-wrap gap-4 p-3 bg-muted/40 rounded-lg border border-border">
               {[
                 { field: "natureDossier.administratif" as const, label: "Administratif" },
                 { field: "natureDossier.technique" as const, label: "Technique" },
@@ -172,14 +168,14 @@ export default function BordereauForm({ onDataChange, initialData, signatures = 
               ].map(({ field, label }) => (
                 <label key={field} className="flex items-center gap-2 cursor-pointer">
                   <input type="checkbox" {...register(field)} className={checkboxClass} />
-                  <span className="text-sm text-gray-700">{label}</span>
+                  <span className="text-sm text-foreground">{label}</span>
                 </label>
               ))}
               <div className="flex items-center gap-2">
-                <span className="text-sm text-gray-500">Précisez :</span>
+                <span className="text-sm text-muted-foreground">Précisez :</span>
                 <input
                   {...register("natureDossier.autreNatureTexte")}
-                  className="px-2 py-1 border border-gray-300 rounded text-sm w-32 focus:outline-none focus:ring-1 focus:ring-[#1a2e5a]"
+                  className="px-2 py-1 h-8 border border-input rounded-md bg-card text-sm w-32 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
                   placeholder="___________"
                 />
               </div>
@@ -189,7 +185,7 @@ export default function BordereauForm({ onDataChange, initialData, signatures = 
           {/* Support */}
           <div>
             <label className={labelClass}>Support</label>
-            <div className="flex flex-wrap gap-4 p-3 bg-gray-50 rounded-lg border border-gray-200">
+            <div className="flex flex-wrap gap-4 p-3 bg-muted/40 rounded-lg border border-border">
               {[
                 { field: "support.papier" as const, label: "Papier" },
                 { field: "support.numerique" as const, label: "Numérique (USB/CD)" },
@@ -198,14 +194,14 @@ export default function BordereauForm({ onDataChange, initialData, signatures = 
               ].map(({ field, label }) => (
                 <label key={field} className="flex items-center gap-2 cursor-pointer">
                   <input type="checkbox" {...register(field)} className={checkboxClass} />
-                  <span className="text-sm text-gray-700">{label}</span>
+                  <span className="text-sm text-foreground">{label}</span>
                 </label>
               ))}
               <div className="flex items-center gap-2">
-                <span className="text-sm text-gray-500">Précisez :</span>
+                <span className="text-sm text-muted-foreground">Précisez :</span>
                 <input
                   {...register("support.autreSupportTexte")}
-                  className="px-2 py-1 border border-gray-300 rounded text-sm w-32 focus:outline-none focus:ring-1 focus:ring-[#1a2e5a]"
+                  className="px-2 py-1 h-8 border border-input rounded-md bg-card text-sm w-32 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
                   placeholder="___________"
                 />
               </div>
@@ -222,20 +218,20 @@ export default function BordereauForm({ onDataChange, initialData, signatures = 
           <button
             type="button"
             onClick={() => append({ id: crypto.randomUUID(), designation: "", nombrePages: "", observations: "" })}
-            className="ml-auto flex items-center gap-1 px-3 py-1 bg-white/20 hover:bg-white/30 text-white text-xs rounded-lg transition-colors"
+            className={HEADER_ADD_BUTTON}
           >
             <Plus size={13} /> Ajouter
           </button>
         </div>
         <div className="p-4 space-y-2">
           {fields.map((field, index) => (
-            <div key={field.id} className="flex items-start gap-2 p-3 bg-gray-50 rounded-lg border border-gray-200 group">
-              <div className="flex items-center justify-center w-6 h-6 bg-[#1a2e5a] text-white text-xs rounded-full shrink-0 mt-1">
+            <div key={field.id} className="flex items-start gap-2 p-3 bg-muted/40 rounded-lg border border-border group">
+              <div className="flex items-center justify-center w-6 h-6 bg-primary text-primary-foreground text-xs font-semibold rounded-full shrink-0 mt-1">
                 {index + 1}
               </div>
               <div className="flex-1 grid grid-cols-12 gap-2">
                 <div className="col-span-6">
-                  <label className="block text-xs text-gray-500 mb-1">Désignation</label>
+                  <label className="block text-xs font-medium text-muted-foreground mb-1.5">Désignation</label>
                   <input
                     {...register(`documents.${index}.designation`)}
                     className={inputClass}
@@ -243,7 +239,7 @@ export default function BordereauForm({ onDataChange, initialData, signatures = 
                   />
                 </div>
                 <div className="col-span-2">
-                  <label className="block text-xs text-gray-500 mb-1">Nb. pages</label>
+                  <label className="block text-xs font-medium text-muted-foreground mb-1.5">Nb. pages</label>
                   <input
                     {...register(`documents.${index}.nombrePages`)}
                     className={inputClass}
@@ -251,7 +247,7 @@ export default function BordereauForm({ onDataChange, initialData, signatures = 
                   />
                 </div>
                 <div className="col-span-4">
-                  <label className="block text-xs text-gray-500 mb-1">Observations</label>
+                  <label className="block text-xs font-medium text-muted-foreground mb-1.5">Observations</label>
                   <input
                     {...register(`documents.${index}.observations`)}
                     className={inputClass}
@@ -260,7 +256,7 @@ export default function BordereauForm({ onDataChange, initialData, signatures = 
                 </div>
               </div>
               <AlertDialog>
-                <AlertDialogTrigger className="text-red-400 hover:text-red-600 opacity-0 group-hover:opacity-100 transition-opacity mt-6 shrink-0" title="Supprimer">
+                <AlertDialogTrigger className="mt-6 grid size-9 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-colors" aria-label="Supprimer la ligne" title="Supprimer">
                   <Trash2 size={15} />
                 </AlertDialogTrigger>
                 <AlertDialogContent>
@@ -277,7 +273,7 @@ export default function BordereauForm({ onDataChange, initialData, signatures = 
             </div>
           ))}
           {fields.length === 0 && (
-            <div className="text-center py-6 text-gray-400 border-2 border-dashed rounded-lg text-sm">
+            <div className="text-center py-6 text-muted-foreground border-2 border-dashed border-border rounded-lg text-sm">
               Aucun document ajouté. Cliquez sur <strong>Ajouter</strong> pour en saisir.
             </div>
           )}
@@ -293,7 +289,7 @@ export default function BordereauForm({ onDataChange, initialData, signatures = 
         <div className={sectionBodyClass}>
           <div>
             <label className={labelClass}>Degré d'urgence</label>
-            <div className="flex gap-4 p-3 bg-gray-50 rounded-lg border border-gray-200">
+            <div className="flex gap-4 p-3 bg-muted/40 rounded-lg border border-border">
               {[
                 { value: "normal", label: "Normal" },
                 { value: "urgent", label: "Urgent" },
@@ -301,7 +297,7 @@ export default function BordereauForm({ onDataChange, initialData, signatures = 
               ].map(({ value, label }) => (
                 <label key={value} className="flex items-center gap-2 cursor-pointer">
                   <input type="radio" value={value} {...register("degreeUrgence")} className={checkboxClass} />
-                  <span className={`text-sm font-medium ${value === 'tres_urgent' ? 'text-red-600' : value === 'urgent' ? 'text-orange-500' : 'text-gray-700'}`}>
+                  <span className={`text-sm font-medium ${value === 'tres_urgent' ? 'text-red-600' : value === 'urgent' ? 'text-orange-500' : 'text-foreground'}`}>
                     {label}
                   </span>
                 </label>
@@ -339,7 +335,7 @@ export default function BordereauForm({ onDataChange, initialData, signatures = 
         <div className={sectionBodyClass}>
           <div>
             <label className={labelClass}>État</label>
-            <div className="flex flex-wrap gap-4 p-3 bg-gray-50 rounded-lg border border-gray-200">
+            <div className="flex flex-wrap gap-4 p-3 bg-muted/40 rounded-lg border border-border">
               <label className="flex items-center gap-2 cursor-pointer">
                 <input type="checkbox" {...register("etatDossier.complet")} className={checkboxClass} />
                 <span className="text-sm text-green-700 font-medium">Dossier complet</span>
@@ -375,7 +371,7 @@ export default function BordereauForm({ onDataChange, initialData, signatures = 
         <div className={sectionBodyClass}>
           <div className="grid grid-cols-2 gap-6">
             <div className="space-y-3">
-              <h4 className="text-xs font-bold text-[#1a2e5a] uppercase tracking-wider border-b border-gray-200 pb-1">
+              <h4 className="text-xs font-bold text-primary uppercase tracking-wider border-b border-border pb-1">
                 Agent émetteur
               </h4>
               <div>
@@ -389,7 +385,7 @@ export default function BordereauForm({ onDataChange, initialData, signatures = 
               <SignatureField label="Agent émetteur" value={signatures.emetteur} onChange={(v) => onSignatureChange("emetteur", v)} />
             </div>
             <div className="space-y-3">
-              <h4 className="text-xs font-bold text-[#1a2e5a] uppercase tracking-wider border-b border-gray-200 pb-1">
+              <h4 className="text-xs font-bold text-primary uppercase tracking-wider border-b border-border pb-1">
                 Réceptionniste
               </h4>
               <div>

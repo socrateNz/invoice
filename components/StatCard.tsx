@@ -1,30 +1,31 @@
 import type { LucideIcon } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
+
+const TONES = {
+  primary: "bg-accent text-accent-foreground",
+  success: "bg-emerald-50 text-emerald-700",
+  warning: "bg-amber-50 text-amber-700",
+  neutral: "bg-muted text-muted-foreground",
+} as const;
 
 interface StatCardProps {
   icon: LucideIcon;
   label: string;
   value: string | number;
-  /** Tailwind bg + text classes for the icon chip, e.g. "bg-blue-50 text-blue-600". */
-  iconClassName?: string;
+  tone?: keyof typeof TONES;
   className?: string;
 }
 
-export function StatCard({ icon: Icon, label, value, iconClassName = "bg-blue-50 text-blue-600", className }: StatCardProps) {
+export function StatCard({ icon: Icon, label, value, tone = "primary", className }: StatCardProps) {
   return (
-    <Card className={cn("shadow-sm", className)}>
-      <CardContent>
-        <div className="flex items-center gap-4">
-          <div className={cn("p-3 rounded-lg", iconClassName)}>
-            <Icon className="w-6 h-6" />
-          </div>
-          <div>
-            <p className="text-sm font-medium text-gray-500">{label}</p>
-            <h3 className="text-2xl font-bold text-gray-900">{value}</h3>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
+    <div className={cn("flex items-center gap-4 rounded-xl border border-border bg-card p-5 shadow-xs", className)}>
+      <span className={cn("grid size-11 shrink-0 place-items-center rounded-lg", TONES[tone])}>
+        <Icon className="size-5" aria-hidden />
+      </span>
+      <div className="min-w-0">
+        <p className="text-sm text-muted-foreground">{label}</p>
+        <p className="text-2xl font-bold tabular-nums text-foreground">{value}</p>
+      </div>
+    </div>
   );
 }

@@ -15,30 +15,30 @@ export function AdminTabs() {
   const pathname = usePathname();
 
   return (
-    <div className="bg-white border-b border-gray-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <nav className="flex gap-1 -mb-px">
-          {TABS.map((tab) => {
-            const isActive = tab.href === "/admin" ? pathname === "/admin" : pathname?.startsWith(tab.href);
-            const Icon = tab.icon;
-            return (
+    <nav aria-label="Sections d'administration" className="border-b border-border">
+      <ul className="-mb-px flex gap-1 overflow-x-auto">
+        {TABS.map((tab) => {
+          const isActive = tab.href === "/admin" ? pathname === "/admin" : pathname?.startsWith(tab.href);
+          const Icon = tab.icon;
+          return (
+            <li key={tab.href}>
               <Link
-                key={tab.href}
                 href={tab.href}
+                aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "flex items-center gap-2 px-4 py-3 text-sm font-medium border-b-2 transition-colors",
+                  "flex h-11 items-center gap-2 border-b-2 px-3 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   isActive
                     ? "border-primary text-primary"
-                    : "border-transparent text-gray-500 hover:text-gray-800 hover:border-gray-300"
+                    : "border-transparent text-muted-foreground hover:border-border hover:text-foreground"
                 )}
               >
-                <Icon size={16} />
+                <Icon className="size-4" aria-hidden />
                 {tab.label}
               </Link>
-            );
-          })}
-        </nav>
-      </div>
-    </div>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }

@@ -1,44 +1,53 @@
 import { getAllOrganizations } from "@/lib/actions/admin";
 import { format } from "date-fns";
 import { fr } from "date-fns/locale";
+import { Building2 } from "lucide-react";
+import { Panel, PanelHeader } from "@/components/PageHeader";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
 export default async function AdminOrganizationsPage() {
   const organizations = await getAllOrganizations();
+  const n = organizations.length;
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900">Organisations</h1>
-        <p className="text-gray-500">Gérer les organisations du système</p>
-      </div>
-
-      <div className="bg-white rounded-xl border shadow-sm overflow-hidden">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead className="px-6 py-3 text-xs uppercase tracking-wider text-gray-500">Nom</TableHead>
-              <TableHead className="px-6 py-3 text-xs uppercase tracking-wider text-gray-500">N° Fiscale / Tax ID</TableHead>
-              <TableHead className="px-6 py-3 text-xs uppercase tracking-wider text-gray-500">Membres</TableHead>
-              <TableHead className="px-6 py-3 text-xs uppercase tracking-wider text-gray-500">Documents</TableHead>
-              <TableHead className="px-6 py-3 text-xs uppercase tracking-wider text-gray-500">Date de création</TableHead>
+    <Panel>
+      <PanelHeader title="Organisations" description={`${n} organisation${n > 1 ? "s" : ""} enregistrée${n > 1 ? "s" : ""}.`} />
+      <Table>
+        <TableHeader>
+          <TableRow className="hover:bg-transparent">
+            <TableHead>Nom</TableHead>
+            <TableHead>NIU</TableHead>
+            <TableHead className="text-right">Membres</TableHead>
+            <TableHead className="text-right">Documents</TableHead>
+            <TableHead className="hidden md:table-cell">Créée le</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {organizations.map((org) => (
+            <TableRow key={org.id}>
+              <TableCell>
+                <div className="flex items-center gap-3">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-muted text-muted-foreground">
+                    <Building2 className="size-4" aria-hidden />
+                  </span>
+                  <span className="font-medium text-foreground">{org.name}</span>
+                </div>
+              </TableCell>
+              <TableCell className="font-mono text-muted-foreground">{org.taxId || "—"}</TableCell>
+              <TableCell className="text-right tabular-nums">{org._count.members}</TableCell>
+              <TableCell className="text-right tabular-nums">{org._count.documents}</TableCell>
+              <TableCell className="hidden text-muted-foreground md:table-cell">
+                {format(new Date(org.createdAt), "dd MMM yyyy", { locale: fr })}
+              </TableCell>
             </TableRow>
-          </TableHeader>
-          <TableBody>
-            {organizations.map((org) => (
-              <TableRow key={org.id}>
-                <TableCell className="px-6 py-4 text-sm font-medium text-gray-900">{org.name}</TableCell>
-                <TableCell className="px-6 py-4 text-sm text-gray-500">{org.taxId || "N/A"}</TableCell>
-                <TableCell className="px-6 py-4 text-sm text-gray-500">{org._count.members}</TableCell>
-                <TableCell className="px-6 py-4 text-sm text-gray-500">{org._count.documents}</TableCell>
-                <TableCell className="px-6 py-4 text-sm text-gray-500">
-                  {format(new Date(org.createdAt), "dd MMM yyyy", { locale: fr })}
-                </TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
-        </Table>
-      </div>
-    </div>
+          ))}
+          {n === 0 && (
+            <TableRow className="hover:bg-transparent">
+              <TableCell colSpan={5} className="py-12 text-center text-muted-foreground">Aucune organisation.</TableCell>
+            </TableRow>
+          )}
+        </TableBody>
+      </Table>
+    </Panel>
   );
 }

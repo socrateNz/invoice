@@ -1,13 +1,16 @@
 import { ReactNode } from "react";
+import type { Metadata } from "next";
 import { AdminTabs } from "@/components/AdminTabs";
+import { PageContainer, PageHeader } from "@/components/PageHeader";
+
+export const metadata: Metadata = { title: "Administration" };
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
-    <>
+    <PageContainer>
+      <PageHeader title="Administration" description="Gestion globale des utilisateurs et des organisations." className="mb-4" />
       <AdminTabs />
-      <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
-        {children}
-      </main>
-    </>
+      <div className="mt-6">{children}</div>
+    </PageContainer>
   );
 }

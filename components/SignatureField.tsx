@@ -28,7 +28,7 @@ export default function SignatureField({ label, value, onChange }: SignatureFiel
         <button
           type="button"
           onClick={() => onChange(null)}
-          className="text-gray-400 hover:text-red-600 transition-colors"
+          className="text-muted-foreground hover:text-destructive transition-colors"
           title="Effacer la signature"
         >
           <X size={14} />
@@ -36,7 +36,7 @@ export default function SignatureField({ label, value, onChange }: SignatureFiel
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="text-xs text-gray-500 hover:text-gray-800 underline transition-colors"
+          className="text-xs text-muted-foreground hover:text-foreground underline transition-colors"
         >
           Re-signer
         </button>
@@ -50,7 +50,7 @@ export default function SignatureField({ label, value, onChange }: SignatureFiel
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-dashed border-gray-300 text-gray-500 hover:border-gray-400 hover:text-gray-700 rounded-lg text-xs font-medium transition-colors"
+        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 border border-dashed border-border text-muted-foreground hover:border-primary/50 hover:text-foreground rounded-lg text-xs font-medium transition-colors"
       >
         <PenLine size={13} /> Signer
       </button>

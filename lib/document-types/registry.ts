@@ -1,8 +1,7 @@
 import type { ComponentType } from "react";
-import type { LucideIcon } from "lucide-react";
-import { FileText, ClipboardList, Navigation, Receipt, ShoppingCart, FileSignature, Truck, Wallet, Banknote } from "lucide-react";
 
 import { OrgDefaults } from "@/lib/document-defaults";
+import { DocumentMeta, getDocumentMeta } from "./meta";
 import { todayStr, nowTime, uid } from "./helpers";
 
 import InvoiceForm from "@/components/InvoiceForm";
@@ -45,15 +44,9 @@ import BonCaisseForm from "@/components/BonCaisseForm";
 import BonCaisseDocument from "@/components/pdf-templates/BonCaisseDocument";
 import { BonCaisseData } from "@/types/bon-caisse";
 
-export type DocumentCategory = 'commercial' | 'achats' | 'rh' | 'finance';
+export type { DocumentCategory } from "./meta";
 
-export interface DocumentTypeConfig<T = any> {
-  id: string;
-  label: string;
-  icon: LucideIcon;
-  activeColor: string;
-  description: string;
-  category: DocumentCategory;
+export interface DocumentTypeConfig<T = any> extends DocumentMeta {
   Form: ComponentType<{
     initialData: T;
     onDataChange: (data: T) => void;
@@ -67,8 +60,11 @@ export interface DocumentTypeConfig<T = any> {
   filenamePrefix: string;
 }
 
-function defineDocumentType<T>(config: DocumentTypeConfig<T>): DocumentTypeConfig<T> {
-  return config;
+/** Builds a document type from its form/PDF wiring; label, icon, description and category come from meta.ts. */
+function defineDocumentType<T>(config: Omit<DocumentTypeConfig<T>, keyof Omit<DocumentMeta, "id">>): DocumentTypeConfig<T> {
+  const meta = getDocumentMeta(config.id);
+  if (!meta) throw new Error(`Missing meta for document type "${config.id}"`);
+  return { ...meta, ...config };
 }
 
 /** The institution fields every non-invoice document type prefills identically. */
@@ -86,11 +82,6 @@ function inst(org: OrgDefaults) {
 export const DOCUMENT_TYPES: DocumentTypeConfig<any>[] = [
   defineDocumentType<InvoiceData>({
     id: 'invoice',
-    label: 'Factures',
-    icon: FileText,
-    activeColor: 'bg-blue-600',
-    description: 'Créez vos factures proforma',
-    category: 'commercial',
     Form: InvoiceForm,
     Document: PDFRenderer,
     filenamePrefix: 'Facture',
@@ -118,11 +109,6 @@ export const DOCUMENT_TYPES: DocumentTypeConfig<any>[] = [
 
   defineDocumentType<DevisData>({
     id: 'devis',
-    label: 'Devis',
-    icon: FileSignature,
-    activeColor: 'bg-[#2563eb]',
-    description: 'Proposez un devis avant facturation',
-    category: 'commercial',
     Form: DevisForm,
     Document: DevisDocument,
     filenamePrefix: 'Devis',
@@ -147,11 +133,6 @@ export const DOCUMENT_TYPES: DocumentTypeConfig<any>[] = [
 
   defineDocumentType<BonCommandeData>({
     id: 'bon-commande',
-    label: 'Bons de Commande',
-    icon: ShoppingCart,
-    activeColor: 'bg-[#7c3aed]',
-    description: 'Commandez du matériel auprès des fournisseurs',
-    category: 'achats',
     Form: BonCommandeForm,
     Document: BonCommandeDocument,
     filenamePrefix: 'BonCommande',
@@ -174,11 +155,6 @@ export const DOCUMENT_TYPES: DocumentTypeConfig<any>[] = [
 
   defineDocumentType<BonLivraisonData>({
     id: 'bon-livraison',
-    label: 'Bons de Livraison',
-    icon: Truck,
-    activeColor: 'bg-[#ea580c]',
-    description: 'Confirmez la livraison des articles commandés',
-    category: 'achats',
     Form: BonLivraisonForm,
     Document: BonLivraisonDocument,
     filenamePrefix: 'BonLivraison',
@@ -202,11 +178,6 @@ export const DOCUMENT_TYPES: DocumentTypeConfig<any>[] = [
 
   defineDocumentType<BordereauData>({
     id: 'bordereau',
-    label: 'Bordereaux',
-    icon: ClipboardList,
-    activeColor: 'bg-[#1a2e5a]',
-    description: 'Bordereaux de réception de dossier',
-    category: 'achats',
     Form: BordereauForm,
     Document: BordereauDocument,
     filenamePrefix: 'Bordereau',
@@ -228,11 +199,6 @@ export const DOCUMENT_TYPES: DocumentTypeConfig<any>[] = [
 
   defineDocumentType<OrdreMissionData>({
     id: 'ordre-mission',
-    label: 'Ordres de Mission',
-    icon: Navigation,
-    activeColor: 'bg-[#1a2e5a]',
-    description: 'Autorisez les déplacements officiels',
-    category: 'rh',
     Form: OrdreMissionForm,
     Document: OrdreMissionDocument,
     filenamePrefix: 'OrdreMission',
@@ -250,11 +216,6 @@ export const DOCUMENT_TYPES: DocumentTypeConfig<any>[] = [
 
   defineDocumentType<NoteFraisData>({
     id: 'note-frais',
-    label: 'Notes de Frais',
-    icon: Wallet,
-    activeColor: 'bg-[#be123c]',
-    description: 'Justifiez les dépenses engagées en mission',
-    category: 'rh',
     Form: NoteFraisForm,
     Document: NoteFraisDocument,
     filenamePrefix: 'NoteFrais',
@@ -277,11 +238,6 @@ export const DOCUMENT_TYPES: DocumentTypeConfig<any>[] = [
 
   defineDocumentType<FicheBesoinData>({
     id: 'fiche-besoin',
-    label: 'Fiches de Besoin',
-    icon: ClipboardList,
-    activeColor: 'bg-teal-700',
-    description: 'Exprimez vos besoins matériels',
-    category: 'achats',
     Form: FicheBesoinForm,
     Document: FicheBesoinDocument,
     filenamePrefix: 'FicheBesoin',
@@ -300,11 +256,6 @@ export const DOCUMENT_TYPES: DocumentTypeConfig<any>[] = [
 
   defineDocumentType<RecuPaiementData>({
     id: 'recu-paiement',
-    label: 'Reçus de Paiement',
-    icon: Receipt,
-    activeColor: 'bg-green-700',
-    description: 'Attestez les paiements reçus',
-    category: 'finance',
     Form: RecuPaiementForm,
     Document: RecuPaiementDocument,
     filenamePrefix: 'Recu',
@@ -322,11 +273,6 @@ export const DOCUMENT_TYPES: DocumentTypeConfig<any>[] = [
 
   defineDocumentType<BonCaisseData>({
     id: 'bon-caisse',
-    label: 'Bons de Caisse',
-    icon: Banknote,
-    activeColor: 'bg-[#059669]',
-    description: 'Enregistrez les mouvements de caisse',
-    category: 'finance',
     Form: BonCaisseForm,
     Document: BonCaisseDocument,
     filenamePrefix: 'BonCaisse',

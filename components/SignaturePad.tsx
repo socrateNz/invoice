@@ -142,18 +142,18 @@ export default function SignaturePad({ open, onOpenChange, title, onSign }: Sign
         {/* Hidden node used purely to resolve the Caveat CSS variable to a concrete font-family string for canvas rendering. */}
         <span ref={measureRef} style={{ fontFamily: "var(--font-caveat)", position: "absolute", visibility: "hidden" }}>_</span>
 
-        <div className="flex gap-1 bg-gray-100 p-1 rounded-lg w-fit">
+        <div className="flex gap-1 bg-muted p-1 rounded-lg w-fit">
           <button
             type="button"
             onClick={() => setMode("draw")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${mode === "draw" ? "bg-white shadow-sm text-gray-900" : "text-gray-500 hover:text-gray-700"}`}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${mode === "draw" ? "bg-white shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"}`}
           >
             <Pen size={13} /> Dessiner
           </button>
           <button
             type="button"
             onClick={() => setMode("type")}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${mode === "type" ? "bg-white shadow-sm text-gray-900" : "text-gray-500 hover:text-gray-700"}`}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${mode === "type" ? "bg-white shadow-sm text-foreground" : "text-muted-foreground hover:text-foreground"}`}
           >
             <Type size={13} /> Taper
           </button>
@@ -169,13 +169,13 @@ export default function SignaturePad({ open, onOpenChange, title, onSign }: Sign
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
               onPointerLeave={handlePointerUp}
-              className="w-full touch-none rounded-lg border-2 border-dashed border-gray-300 bg-white cursor-crosshair"
+              className="w-full touch-none rounded-lg border-2 border-dashed border-border bg-white cursor-crosshair"
               style={{ height: CANVAS_HEIGHT }}
             />
             <button
               type="button"
               onClick={clearCanvas}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-gray-500 hover:text-red-600 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-destructive transition-colors"
             >
               <Eraser size={13} /> Effacer
             </button>
@@ -187,13 +187,13 @@ export default function SignaturePad({ open, onOpenChange, title, onSign }: Sign
               value={typedName}
               onChange={(e) => setTypedName(e.target.value)}
               placeholder="Votre nom"
-              className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+              className="w-full px-3 py-2 border border-border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
             />
             <div
-              className="w-full flex items-center justify-center rounded-lg border-2 border-dashed border-gray-300 bg-white text-4xl text-gray-900"
+              className="w-full flex items-center justify-center rounded-lg border-2 border-dashed border-border bg-white text-4xl text-foreground"
               style={{ height: CANVAS_HEIGHT, fontFamily: "var(--font-caveat)" }}
             >
-              {typedName.trim() || <span className="text-base text-gray-300 font-sans">Aperçu de la signature</span>}
+              {typedName.trim() || <span className="text-base text-muted-foreground/60 font-sans">Aperçu de la signature</span>}
             </div>
           </div>
         )}
@@ -202,7 +202,7 @@ export default function SignaturePad({ open, onOpenChange, title, onSign }: Sign
           <button
             type="button"
             onClick={() => onOpenChange(false)}
-            className="px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
+            className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
           >
             Annuler
           </button>
